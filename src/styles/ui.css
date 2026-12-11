@@ -1,0 +1,26 @@
+/* UI · piezas genéricas reutilizables: títulos, paneles, despliegue y ventana emergente. */
+.section-title { margin: 0 0 20px; font-size: clamp(3rem, 8vw, 6rem); line-height: 0.92; }
+.panel { padding: 28px; border-radius: var(--radius); background: var(--glass); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
+.empty { margin: 0; color: var(--crema-dim); }
+
+/* Reveal: altura animada sin medir en JS (0fr → 1fr) */
+.reveal { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.6s var(--ease), opacity 0.5s; }
+.reveal.is-open { grid-template-rows: 1fr; opacity: 1; }
+.reveal__inner { min-height: 0; overflow: hidden; }
+
+/* Modal */
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(6, 12, 10, 0.86); backdrop-filter: blur(6px); animation: fade-in 0.35s ease-out; }
+.modal__box { display: flex; flex-direction: column; width: min(920px, 100%); max-height: 94vh; background: var(--noche-2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); animation: modal-in 0.5s var(--ease); }
+.modal__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.modal__bar button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--glass); transition: background 0.3s; }
+.modal__bar button:hover { background: rgba(243, 234, 215, 0.2); }
+.modal__body { overflow: auto; }
+.modal__image { width: 100%; height: auto; background: #fff; }
+.modal__link { display: inline-flex; align-items: center; gap: 4px; margin: 12px 16px; font-size: 14px; color: var(--crema-dim); }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+/* Títulos de los paneles (Géneros, Guías, Videos): más pequeños que los de sección */
+.panel > .section-title { margin-bottom: 14px; font-size: clamp(2.1rem, 4.2vw, 3.2rem); }
+
+@media (max-width: 640px) { .panel { padding: 20px; } }

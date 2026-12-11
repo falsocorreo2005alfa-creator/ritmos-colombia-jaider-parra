@@ -1,0 +1,46 @@
+/* REGIONES · tarjetas, cuadrícula y mapas. */
+.region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.region-card {
+  --accent: var(--crema);
+  display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left;
+  background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-card);
+  transition: transform 0.5s var(--ease), border-color 0.4s, background 0.4s, box-shadow 0.5s var(--ease);
+}
+.region-card:hover, .region-card.is-highlighted {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--glass));
+  box-shadow: var(--shadow-card), 0 22px 44px -18px var(--accent);
+}
+.region-card__img { position: relative; height: 200px; overflow: hidden; }
+.region-card__img img { position: absolute; inset: 20px; width: calc(100% - 40px); height: calc(100% - 40px); object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4)); transition: transform 0.6s var(--ease); }
+.region-card:hover .region-card__img img, .region-card.is-highlighted .region-card__img img { transform: scale(1.06) rotate(-1.5deg); }
+.region-card__name { padding: 14px 18px 18px; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.6rem; line-height: 1; letter-spacing: 0.01em; border-top: 3px solid var(--accent); }
+
+/* Mapa de la vista interna */
+.region-map { display: grid; place-items: center; aspect-ratio: 4 / 5; margin: 0; padding: 24px; }
+.region-map img { width: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 16px 28px color-mix(in srgb, var(--accent) 55%, transparent)); animation: float 7s ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+
+/* Mapa interactivo del inicio */
+.map-hero { width: 100%; margin: 0; }
+/* Ancho derivado del alto: la pieza del mapa (851×1094) cabe entera en la pantalla */
+.map-hero__stage { position: relative; width: min(100%, calc((100svh - 200px) * 0.7778)); margin: 0 auto; touch-action: manipulation; }
+.map-hero__stage.is-link { cursor: pointer; }
+.map-layer { position: absolute; animation: layer-in 1.1s var(--ease) both; animation-delay: calc(0.15s + var(--i) * 0.16s); }
+.map-layer img { width: 100%; height: auto; pointer-events: none; user-select: none; transition: transform 0.6s var(--ease), opacity 0.5s, filter 0.6s var(--ease); }
+.map-layer.is-active img { transform: translateY(-8px) scale(1.035); filter: drop-shadow(0 14px 22px var(--c)); }
+.map-layer.is-dim img { opacity: 0.45; filter: saturate(0.6); }
+@keyframes layer-in { from { opacity: 0; transform: translateY(18px) scale(0.96); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+.map-hero figcaption { display: flex; align-items: baseline; justify-content: center; gap: 10px; min-height: 2.2em; margin-top: 18px; font-size: 0.95rem; color: var(--crema-dim); text-align: center; }
+.map-hero figcaption strong { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.6rem; color: var(--crema); }
+
+@media (max-width: 640px) {
+  .region-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .region-card__img { height: 140px; }
+  .region-card__name { padding: 12px 14px 14px; font-size: 0.9rem; }
+}
+@media (max-width: 860px) {
+  .map-hero { max-width: 520px; margin: 0 auto; }
+  .map-hero__stage { width: min(100%, calc((100svh - 470px) * 0.7778)); }
+}

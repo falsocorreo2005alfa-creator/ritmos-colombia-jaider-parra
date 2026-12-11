@@ -1,0 +1,20 @@
+/* VISTA REGIÓN · composición de la página interna. El color viene de --accent. */
+.region-page { --accent: var(--c-caribe); position: relative; display: flex; flex-direction: column; gap: 36px; }
+.region-page::before { content: ''; position: absolute; inset: -40px -24px auto -24px; z-index: -1; height: 520px; pointer-events: none; background: radial-gradient(46rem 22rem at 78% 0%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%); }
+
+.back-link { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 0; background: none; border: 0; font-weight: 600; color: var(--crema-dim); transition: color 0.3s, gap 0.4s var(--ease); }
+.back-link:hover { gap: 12px; color: var(--crema); }
+
+.region-intro { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; }
+.region-title { position: relative; margin: 0 0 32px; padding-bottom: 22px; font-size: clamp(4.5rem, 14vw, 10rem); line-height: 0.9; }
+.region-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 140px; height: 6px; border-radius: 3px; background: var(--accent); }
+.region-description { max-width: 62ch; margin: 0 0 14px; font-size: 0.95rem; line-height: 1.7; color: var(--crema-dim); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px; align-items: start; }
+.region-switcher .section-title { margin-bottom: 24px; }
+
+@media (max-width: 860px) {
+  .region-intro { grid-template-columns: 1fr; gap: 24px; }
+  .region-map { width: 100%; max-width: 280px; margin: 0 auto; }
+  .two-col { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,17 @@
+/* VISTA INICIO · portada. */
+/* La portada llena la pantalla: alto = viewport − encabezado (~68 px) − márgenes de la vista */
+.app > .home-page { padding: 16px 24px 0; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; height: calc(100svh - var(--header-h) - 16px); min-height: 460px; }
+.hero h1 { margin: 0; font-size: clamp(3.4rem, 6.6vw, 6.4rem); line-height: 0.92; }
+.hero h1 span { display: block; }
+.hero__subtitle { margin: 26px 0 0; font-size: 1.05rem; font-weight: 600; }
+.hero__lead { max-width: 46ch; margin: 12px 0 0; color: var(--crema-dim); }
+.home-regions .section-title { margin-bottom: 24px; }
+
+/* Celular: la portada también ocupa exactamente la pantalla, apilada en una columna */
+@media (max-width: 860px) {
+  .app > .home-page { padding: 16px 16px 0; }
+  .hero { grid-template-columns: 1fr; gap: 16px; align-content: center; height: calc(100svh - var(--header-h) - 16px); min-height: 0; }
+  .hero h1 { font-size: clamp(2.8rem, 12vw, 3.6rem); }
+  .hero__lead { font-size: 0.9rem; margin-top: 8px; }
+}

@@ -1,0 +1,50 @@
+/* MEDIA · videos de YouTube, partituras y miniaturas ampliables. */
+.video-list { display: grid; gap: 22px; }
+.video-card { margin: 0; }
+.video-thumb { position: relative; display: block; width: 100%; max-width: 750px; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; background: #000; border: 0; border-radius: 18px; }
+.video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease), opacity 0.4s; }
+.video-thumb:hover img { transform: scale(1.05); opacity: 0.8; }
+.video-thumb__play { position: absolute; inset: 0; display: grid; place-items: center; width: 68px; height: 68px; margin: auto; color: var(--noche); background: var(--accent, var(--c-caribe)); border-radius: 50%; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); transition: transform 0.5s var(--ease); }
+.video-thumb:hover .video-thumb__play { transform: scale(1.12); }
+.video-card figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px 16px; margin-top: 10px; font-weight: 600; }
+.video-card figcaption small { display: block; font-weight: 500; color: var(--accent, var(--c-caribe)); }
+.video-card figcaption a { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; color: var(--crema-dim); }
+
+.video-container { width: 100%; }
+.video-container iframe { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 0; }
+
+/* Partituras */
+.score-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.score-gallery li { display: flex; flex-direction: column; gap: 6px; text-align: center; font-size: 14px; font-weight: 600; }
+
+.zoomable { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 12px; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.zoomable:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -12px var(--accent, var(--c-caribe)); }
+.zoomable--thumb { aspect-ratio: 3 / 4; }
+.zoomable--thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.zoomable--inline { max-width: 640px; margin-top: 12px; }
+.zoomable--inline img { width: 100%; height: auto; }
+.zoomable__icon { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 30px; height: 30px; color: var(--crema); background: rgba(15, 29, 26, 0.85); border-radius: 50%; }
+
+/* Desplegables (Guías y Videos): una lista continua con líneas, sin cajas */
+.accordion { margin-top: 4px; border-top: 1px solid var(--line); }
+.accordion__toggle {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 0;
+  background: none; border: 0; color: var(--crema); text-align: left;
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  transition: color 0.3s;
+}
+.accordion__toggle:hover { color: var(--accent, var(--c-caribe)); }
+.accordion__count { margin-left: auto; color: var(--crema-dim); font-weight: 600; }
+.accordion__icon { flex: none; transition: transform 0.5s var(--ease); }
+.accordion__icon.is-open { transform: rotate(180deg); }
+.accordion__body { padding: 8px 0 12px; }
+.guide-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.guide-list li { margin: 0; border-bottom: 1px solid var(--line); }
+.guide-list li:last-child { border-bottom: 0; }
+.guide-link {
+  display: block; width: 100%; padding: 14px 0; text-align: left;
+  font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.2rem;
+  background: none; color: var(--crema); border: 0;
+  transition: color 0.3s, transform 0.4s var(--ease);
+}
+.guide-link:hover { color: var(--accent, var(--c-caribe)); transform: translateX(6px); }

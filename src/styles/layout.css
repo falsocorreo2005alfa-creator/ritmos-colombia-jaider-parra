@@ -1,0 +1,29 @@
+/* LAYOUT · estructura general: contenedor, encabezado, banderines y pie. */
+/* Recorta los resplandores decorativos que sobresalen del ancho (sin crear scroll horizontal) */
+.app { min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
+.app > main { flex: 1; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 40px 24px 72px; }
+
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  height: var(--header-h); padding: 0 28px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; padding: 0; background: none; border: 0; font-family: var(--font-display); font-style: italic; font-size: 1.5rem; letter-spacing: -0.01em; text-transform: none; }
+.brand svg { color: var(--c-caribe); }
+.site-header nav { display: flex; gap: 4px; }
+.site-header nav button { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; padding: 7px 16px; background: none; border: 0; border-radius: 999px; font-weight: 600; color: var(--crema-dim); transition: color 0.3s, background 0.3s; }
+.site-header nav button:hover { color: var(--crema); background: var(--glass); }
+.site-header nav button.is-active { color: var(--noche); background: var(--crema); }
+
+
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; padding: 20px 28px; font-size: 14px; color: var(--crema-dim); border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .app > main { padding: 28px 16px 56px; }
+  .site-header { padding: 0 14px; }
+  .brand span { display: none; }
+  .site-footer { justify-content: center; text-align: center; }
+}

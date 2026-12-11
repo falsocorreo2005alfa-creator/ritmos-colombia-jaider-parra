@@ -1,0 +1,42 @@
+/* TOKENS DE DISEÑO · único lugar donde se definen colores, tipografías y medidas. */
+:root {
+  /* Paleta «El Dorado Triptych» */
+  --teal: #307B8C;
+  --ochre: #D9B855;
+  --mist: #D9D2CC;
+  --clay: #BF907E;
+  --scarlet: #F21B07;
+
+  /* Superficies derivadas de la paleta */
+  --surface: #1C4852;            /* tarjetas y paneles: sólidos, un tono más oscuros que el fondo */
+  --surface-2: #245863;          /* estado hover / resaltado */
+  --noche: #17383F;              /* teal muy oscuro: fondo profundo */
+  --noche-2: var(--surface);     /* ventanas emergentes */
+  --bg-bottom: color-mix(in srgb, var(--teal) 55%, #000);
+
+  /* Texto */
+  --crema: var(--mist);
+  --crema-dim: rgba(217, 210, 204, 0.8);
+  --line: rgba(217, 210, 204, 0.16);
+  --glass: var(--surface);       /* antes translúcido; ahora sólido */
+
+  /* Colores de región: cada uno sale de la paleta */
+  --c-caribe: var(--ochre);
+  --c-andina: var(--clay);
+  --c-pacifica: var(--teal);
+  --c-orinoquia: var(--scarlet);
+  --c-amazonia: var(--mist);
+
+  /* Profundidad: sombra + borde de luz superior para que la tarjeta flote sobre el fondo */
+  --shadow-card: 0 1px 0 rgba(217, 210, 204, 0.12) inset, 0 4px 10px rgba(0, 0, 0, 0.22), 0 26px 50px -16px rgba(0, 0, 0, 0.55);
+
+  /* Tipografía: Bodoni Moda italic para títulos, Nunito (redondeada) para texto */
+  --font-display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --font-body: 'Nunito', system-ui, 'Segoe UI', sans-serif;
+
+  /* Medidas y movimiento */
+  --radius: 22px;
+  --maxw: 1180px;
+  --header-h: 64px; /* altura fija del encabezado; la portada la usa para ocupar exactamente la pantalla */
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+}

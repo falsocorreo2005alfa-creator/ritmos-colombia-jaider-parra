@@ -1,0 +1,10 @@
+/* Orden de carga: de lo más general (tokens) a lo más específico (vistas). */
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './ui.css';
+@import './regions.css';
+@import './rhythms.css';
+@import './media.css';
+@import './home.css';
+@import './region.css';
